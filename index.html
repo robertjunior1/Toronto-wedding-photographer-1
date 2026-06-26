@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mango Studios - Award-winning wedding photographers in Toronto capturing timeless love stories worldwide">
+    <title>Mango Studios | Toronto Wedding Photographers</title>
+    <style>
+        :root {
+            --primary: #000000;  /* Black */
+            --secondary: #cbaf7f; /* Gold */
+            --accent: #ffffff;   /* White accent */
+            --light: #f8f9fa;
+            --dark: #333333;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        header {
+            background: var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+        .logo span {
+            color: var(--secondary);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--secondary);
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://mangostudios.com/wp-content/uploads/2025/07/wedding-photography-prices.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 6rem 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--text-dark);
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .btn:hover {
+            background: #b89a6a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(203,175,127,0.3);
+        }
+        section {
+            padding: 4rem 0;
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            color: var(--primary);
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        .about-img {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .service-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .contact-block {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .contact-info {
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+        .contact-info p {
+            margin-bottom: 0.8rem;
+        }
+        .map {
+            height: 400px;
+            margin: 2rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        footer {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 3rem 0 1rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            opacity: 0.8;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 1.5rem;
+                gap: 1rem;
+            }
+            .hero {
+                padding: 4rem 0;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">Mango <span>Studios</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Timeless Wedding Photography</h2>
+            <p>Capturing your love story with artistry and authenticity in Toronto and worldwide</p>
+            <a href="tel:+14168585858" class="btn">Book Your Consultation</a>
+        </div>
+    </section>
+
+    <section class="container">
+<h1>Toronto Wedding Photographer – Complete Guide to Capturing Timeless Wedding Memories, Cinematic Photography, and Modern Wedding Storytelling</h1>
+
+<p>
+Choosing a professional <a href="https://mangostudios.com" target="_blank">Toronto wedding photographer</a> is one of the most important decisions couples make when planning their wedding day. Wedding photography is not just about taking pictures—it is about preserving emotions, storytelling, and creating timeless memories that reflect one of the most significant moments in a couple’s life. A skilled wedding photographer captures every detail, from candid emotions and emotional vows to elegant décor and joyful celebrations, ensuring that each moment is preserved beautifully and artistically.
+</p>
+
+        <img src="https://mangostudios.com/wp-content/uploads/2025/07/wedding-photography-prices.jpg" alt="Wedding photography" class="about-img">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+<p>
+Modern wedding photography in Toronto has evolved into a blend of documentary storytelling, cinematic imagery, and artistic portraiture. Professional photographers focus on capturing real emotions, natural interactions, and beautifully composed shots that reflect the unique personality of each couple. With advanced equipment, creative direction, and years of experience, wedding photographers transform ordinary moments into extraordinary visual memories that last a lifetime.
+</p>
+
+<h2>The Importance of Choosing the Right Wedding Photographer in Toronto</h2>
+
+<p>
+Selecting the right wedding photographer in Toronto is crucial because wedding photos become lifelong memories. Once the ceremony is over, photographs are what remain to tell the story of the day. A professional photographer ensures that every important moment is captured with precision, creativity, and emotional depth.
+</p>
+
+<p>
+Experienced wedding photographers understand lighting, composition, timing, and emotional storytelling. They know when to step back and capture candid moments and when to guide couples for posed portraits. This balance ensures that the final gallery feels natural, authentic, and emotionally rich.
+</p>
+
+<h2>Wedding Photography Styles in Toronto</h2>
+
+<p>
+Wedding photography is not a one-size-fits-all service. In Toronto, professional photographers offer several distinct styles, each designed to match different couple preferences. Popular styles include traditional photography, documentary-style photography, cinematic photography, editorial photography, and fine-art wedding photography.
+</p>
+
+<p>
+Documentary-style photography focuses on capturing real moments as they unfold naturally, without heavy posing or direction. Cinematic photography uses dramatic lighting and storytelling techniques to create movie-like visuals. Editorial photography is inspired by fashion magazines, emphasizing elegance, styling, and composition. Each style offers a unique way to tell a couple’s love story.
+</p>
+
+<h2>Pre-Wedding Photography and Engagement Sessions</h2>
+
+<p>
+Pre-wedding or engagement photography sessions are an essential part of modern wedding planning. These sessions allow couples to become comfortable in front of the camera before the wedding day. It also helps build trust and familiarity with the photographer, resulting in more natural and relaxed wedding photos.
+</p>
+
+<p>
+Engagement sessions often take place in meaningful locations such as parks, city streets, waterfronts, or locations that reflect the couple’s story. These photos are commonly used for wedding invitations, save-the-date cards, and social media announcements, adding a personal touch to wedding celebrations.
+</p>
+
+<h2>Capturing the Wedding Day Story</h2>
+
+<p>
+A professional wedding photographer in Toronto approaches the wedding day as a complete story rather than a series of individual photos. The day typically begins with preparation shots, including hair, makeup, attire, and emotional moments with family and friends.
+</p>
+
+<p>
+The ceremony is one of the most important parts of the day, where photographers focus on key emotional moments such as the walk down the aisle, vows, ring exchange, and first kiss. After the ceremony, photographers capture family portraits, couple portraits, and candid guest interactions during the reception.
+</p>
+
+<h2>Bridal and Groom Preparation Photography</h2>
+
+<p>
+Preparation photography captures the behind-the-scenes emotions of the wedding day. These moments include the bride getting ready, final dress adjustments, emotional reactions from family members, and the groom preparing for the ceremony.
+</p>
+
+<p>
+These candid moments often become some of the most emotional and cherished photos in the entire wedding album. They help tell a complete story of anticipation, excitement, and love before the ceremony begins.
+</p>
+
+<h2>Candid Wedding Photography</h2>
+
+<p>
+Candid photography is one of the most powerful elements of modern wedding storytelling. Instead of staged poses, candid photography captures genuine emotions, laughter, tears, and spontaneous interactions between guests and the couple.
+</p>
+
+<p>
+These natural moments bring authenticity to the wedding album and help couples relive the real emotions of their special day. Professional photographers are skilled at blending into the background to capture these moments without interrupting the flow of events.
+</p>
+
+<h2>Wedding Portrait Photography</h2>
+
+<p>
+Portrait photography focuses on the couple and is usually taken in carefully selected locations with ideal lighting and scenic backgrounds. These portraits are often more structured and artistic, highlighting the couple’s connection and emotions.
+</p>
+
+<p>
+Professional photographers use natural light, composition techniques, and creative posing to create timeless portraits that reflect elegance and romance. These images often become centerpiece photographs in wedding albums and home displays.
+</p>
+
+<h2>Wedding Reception Photography</h2>
+
+<p>
+The wedding reception is full of energy, celebration, and emotional moments. A skilled photographer captures speeches, first dances, cake cutting, and candid guest interactions throughout the event.
+</p>
+
+<p>
+Reception photography focuses on storytelling through movement and emotion, ensuring that every celebration moment is preserved. From laughter on the dance floor to heartfelt speeches, these images complete the wedding story.
+</p>
+
+<h2>Importance of Lighting in Wedding Photography</h2>
+
+<p>
+Lighting plays a critical role in wedding photography. Professional photographers in Toronto are skilled in using natural light, indoor lighting, and artificial lighting setups to create stunning visual effects.
+</p>
+
+<p>
+Proper lighting enhances mood, highlights emotions, and ensures high-quality images in all environments. Whether it is an outdoor sunset ceremony or an indoor evening reception, expert photographers adjust lighting techniques to achieve perfect results.
+</p>
+
+<h2>Professional Equipment and Editing</h2>
+
+<p>
+A professional wedding photographer uses high-quality cameras, lenses, and backup equipment to ensure every moment is captured without interruption. Multiple cameras and lenses allow flexibility in capturing wide shots, close-ups, and detailed compositions.
+</p>
+
+<p>
+After the wedding, professional editing enhances color balance, lighting, and overall visual appeal while maintaining a natural look. Editing ensures consistency across the entire wedding album and adds a polished finish to every image.
+</p>
+
+<h2>Wedding Photography Planning and Coordination</h2>
+
+<p>
+Proper planning is essential for successful wedding photography. Professional photographers often work closely with couples and wedding planners to create a detailed photography timeline.
+</p>
+
+<p>
+This includes scheduling key moments, identifying locations for portraits, and ensuring enough time for family and couple photos. Good coordination helps ensure a smooth experience and prevents rushed or missed moments.
+</p>
+
+<h2>Destination and Outdoor Wedding Photography</h2>
+
+<p>
+Toronto offers a wide variety of scenic locations for outdoor and destination-style wedding photography. From urban cityscapes to natural parks and waterfront views, couples have endless options for beautiful backdrops.
+</p>
+
+<p>
+Outdoor weddings require careful planning due to changing lighting and weather conditions. Professional photographers adapt quickly to these challenges while ensuring high-quality results in all environments.
+</p>
+
+<h2>Why Experience Matters in Wedding Photography</h2>
+
+<p>
+Experience is one of the most important factors when choosing a wedding photographer. Experienced photographers know how to handle fast-paced wedding environments, unexpected changes, and emotional moments without missing key shots.
+</p>
+
+<p>
+Their expertise ensures consistency, creativity, and reliability throughout the entire wedding day. They also bring artistic vision and technical skill that elevate ordinary moments into extraordinary memories.
+</p>
+
+<h2>Choosing the Best Wedding Photographer in Toronto</h2>
+
+<p>
+Selecting the right photographer involves reviewing portfolios, understanding photography styles, checking client testimonials, and evaluating experience. Couples should look for consistency in quality and storytelling ability.
+</p>
+
+<p>
+Communication is also important. A good photographer listens to the couple’s vision and ensures that their expectations are met through personalized service and creative direction.
+</p>
+
+<h2>Benefits of Professional Wedding Photography</h2>
+
+<p>
+Professional wedding photography provides long-lasting value by preserving memories in high-quality images that can be cherished for generations. These photos capture emotions, relationships, and special moments that cannot be recreated.
+</p>
+
+<p>
+A skilled photographer ensures that every important detail of the wedding day is documented beautifully, allowing couples to relive their special day anytime through their wedding album.
+</p>
+
+<h2>Conclusion</h2>
+
+<p>
+A professional wedding photographer in Toronto plays a vital role in capturing the essence of a couple’s special day. From emotional candid moments to carefully composed portraits, every image contributes to a timeless story of love and celebration. With artistic vision, technical expertise, and attention to detail, wedding photographers ensure that each moment is preserved beautifully for a lifetime.
+</p>
+            </div>
+    </section>
+
+    <section id="services" class="container">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-ring"></i>
+                <h3>Toronto Wedding Photographer</h3>
+                <p>Beautifully capturing weddings across the Greater Toronto Area.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-camera"></i>
+                <h3>Wedding Photographer</h3>
+                <p>Full-service wedding photography for your special day.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Toronto Photographer</h3>
+                <p>Professional photography services for all occasions in Toronto.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-plane"></i>
+                <h3>Destination Weddings</h3>
+                <p>Global wedding photography coverage for your dream location.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-heart"></i>
+                <h3>Engagement Sessions</h3>
+                <p>Romantic pre-wedding photography to celebrate your love.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-book"></i>
+                <h3>Wedding Albums</h3>
+                <p>Heirloom-quality albums to preserve your memories.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contact Us</h2>
+        <div class="contact-block">
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; color: var(--text-dark);">Let's create beautiful memories together. Contact us to discuss your wedding photography needs.</p>
+            <div class="contact-info" style="text-align: center;">
+                <p><strong>Phone:</strong> +1 (416) 858-5858</p>
+                <p><strong>Email:</strong> info@mangostudios.com</p>
+                <p><strong>Address:</strong> 123 Photography Lane, Toronto, ON M5V 2H1, Canada</p>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="tel:+14168585858" class="btn">Call Now</a>
+            </div>
+        </div>
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d11545.99278343755!2d-79.3531563!3d43.6586076!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4cb6b9e7ceadd%3A0x577e449d1a50550e!2sMango%20Studios!5e0!3m2!1sen!2s!4v1735375332514!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Mango Studios</h3>
+                    <p>Nearly two decades of capturing timeless wedding memories in Toronto and worldwide destinations.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Our Services</h3>
+                    <p>Wedding Photography</p>
+                    <p>Engagement Sessions</p>
+                    <p>Destination Weddings</p>
+                    <p>Album Design</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Contact</h3>
+                    <p>+1 (416) 858-5858</p>
+                    <p>info@mangostudios.com</p>
+                    <p>123 Photography Lane</p>
+                    <p>Toronto, ON</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Mango Studios. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
